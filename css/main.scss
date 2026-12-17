@@ -513,7 +513,7 @@ ul.interest-grid {
 .news-date {
   display: block;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--ink);
   margin-bottom: 4px;
 }
 
@@ -1014,7 +1014,7 @@ h2#students, h2#alumni { scroll-margin-top: calc(var(--nav-height) + 18px); }
   }
   .winter-internship {
     margin: 28px 0;
-    border-inline-start: 2px solid var(--accent);
+    border-inline-start: 2px solid var(--ink);
     padding-inline-start: clamp(14px, 2vw, 22px);
 
     p { margin: 0 0 10px; }
@@ -1117,9 +1117,10 @@ $notice-column: 272px;
 }
 
 // While the notices hold the left column, the page column can sit right of centre:
-// start the header where that column starts. (Interpolated so Ruby Sass leaves max() to CSS.)
+// start the header and footer where that column starts. (Interpolated so Ruby Sass leaves max() to CSS.)
 @media (min-width: 1360px) {
-  body:has(.hire-popup-stack:not([hidden])) .navbar-container {
+  body:has(.hire-popup-stack:not([hidden])) .navbar-container,
+  body:has(.hire-popup-stack:not([hidden])) .site-footer > .container-fluid {
     margin-left: max(#{$notice-column}, calc((100% - var(--maxw)) / 2));
   }
 }
