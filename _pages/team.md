@@ -46,12 +46,6 @@ I was a research staff member at MIT-IBM Watson AI Lab. I obtained my PhD in the
 
 </div>
 
-<div class="cta-box">
-
-**We are  looking for new MS/PhD, PhD, and Postdocs to join the team** [(see openings)]({{ site.url }}{{ site.baseurl }}/openings) **!**
-
-</div>
-
 <div id="team-video" class="embed-responsive video-frame" markdown="0">
   <a class="video-preview" href="https://www.youtube.com/watch?v=UFckOenT790" aria-label="Play KTN's Korea University AI Department video">
     <img src="{{ '/images/teampic/ktn-video-preview.jpg' | relative_url }}" alt="" loading="lazy" decoding="async">
@@ -87,14 +81,7 @@ I was a research staff member at MIT-IBM Watson AI Lab. I obtained my PhD in the
   <div class="person-body">
     <h4>{{ member.name }}</h4>
     <p class="person-role">{{ member.info }}</p>
-    <p class="person-email">
-      <span class="email-label">Email:</span> <a href="mailto:{{ member.email }}">{{ member.email }}</a>
-    </p>
-    {% if member.website %}
-    <p class="person-link">
-      <a href="{{ member.website }}" target="_blank" rel="noopener noreferrer">🔗 Website</a>
-    </p>
-    {% endif %}
+    {% include member_contacts.html name=member.name email=member.email website=member.website %}
     {% if member.number_educ and member.number_educ > 0 %}
     <ul class="person-cv">
     {% for i in (1..member.number_educ) %}{% assign key = 'education' | append: i %}
@@ -133,7 +120,7 @@ I was a research staff member at MIT-IBM Watson AI Lab. I obtained my PhD in the
 <div class="person-row">
   <h4>{{ member.name }}</h4>
   <p class="person-role">{{ member.info }}</p>
-  {% if member.website %}<p class="person-link"><a href="{{ member.website }}" target="_blank" rel="noopener noreferrer">🔗 Website</a></p>{% endif %}
+  {% include member_contacts.html name=member.name website=member.website %}
 </div>
 {% endfor %}
 </div>

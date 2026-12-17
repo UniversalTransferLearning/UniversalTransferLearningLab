@@ -1,39 +1,41 @@
 ---
-title: "UTL Lab - Openings"
+title: "UTL Lab - Join Our Lab"
 layout: textlay
-excerpt: "Openings"
+excerpt: "What we look for in students and how internships work at UTL Lab."
 sitemap: false
 permalink: /openings
 ---
 
 <article class="openings-page" markdown="1">
 
-# Open positions
+# Join Our Lab
 
-We are currently open for **Undergraduate Interns, MS/PhD, PhD, and postdoc** applications related to the topic of transfer learning.
+<section markdown="1">
 
 ## Our lab is looking for students who
 
-- possess enthusiasm, skill, and determination to join our group!
-- are expected to publish **1+ paper in top-tier conferences**
+- bring enthusiasm, skill, and determination to research in transfer learning
+- aim to publish **at least one paper at a top-tier conference** during their graduate studies
 
-## Application (For joining us)
+</section>
 
-If you are interested in joining us as an undergraduate intern, M.S./Ph.D. or Ph.D. student, or postdoctoral researcher, please submit our **[application form](https://forms.gle/2WMYz3yTwwaGa4Cr5)**.
+<section markdown="1">
 
-Applications are open until **<time datetime="2026-12-14">Dec 14, 2026</time>**. After an internal review of your fit with the lab, we will contact you by email within 1 week of your application.
+## Internships
+
+During academic breaks, we run an **eight-week study program**. Participants meet weekly with graduate students and present their work in the final week.
+
+After the program, participants may **join a lab project as research interns**, depending on their progress.
 
 <div class="winter-internship" markdown="1">
 
-Selected student applicants will join our **Winter Internship**, an 8-week study (<time datetime="2026-12-21">Dec 21, 2026</time> – <time datetime="2027-02-26">Feb 26, 2027</time>).
+**Applications for the 2026–27 winter study program are closed.**
 
-- Weekly meetings with graduate students
-- Depending on progress, interns may join an ongoing research project
-- Final presentation in the last week
+We will post application dates and instructions for the next program here.
 
 </div>
 
-The application timeline for Spring 2027 is [here](http://xai.korea.ac.kr/kor/borad/notice?viewMode=view&ca=&sel_search=&txt_search=&page=1&idx=146).
+</section>
 
 </article>
 

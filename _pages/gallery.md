@@ -23,4 +23,4 @@ permalink: /gallery/
   {% endfor %}
 
 </div>
-<script src="{{ '/js/gallery.js' | relative_url }}" defer></script>
+<script src="{{ '/js/gallery.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

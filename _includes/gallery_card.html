@@ -1,9 +1,15 @@
 {% assign album = include.activity %}
 <figure class="gallery-card" id="carousel-{{ album.id }}">
-  <div class="gallery-strip" aria-label="{{ album.title | escape }} photos" role="group"{% if album.photos.size > 1 %} tabindex="0"{% endif %}>
-    {% for photo in album.photos %}
-    <img class="gallery-photo" {% include display_src.html photo=photo sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1120px) calc(50vw - 39px), 521px" %} width="600" height="400" alt="{{ album.title | escape }}, photo {{ forloop.index }} of {{ forloop.length }}" loading="lazy" decoding="async">
-    {% endfor %}
+  <div class="gallery-view">
+    <div class="gallery-strip" id="photos-{{ album.id }}" aria-label="{{ album.title | escape }} photos" role="group"{% if album.photos.size > 1 %} tabindex="0"{% endif %}>
+      {% for photo in album.photos %}
+      <img class="gallery-photo" {% include display_src.html photo=photo sizes="(max-width: 767px) calc(100vw - 50px), (max-width: 1120px) calc(50vw - 39px), 521px" %} width="600" height="400" alt="{{ album.title | escape }}, photo {{ forloop.index }} of {{ forloop.length }}" loading="lazy" decoding="async">
+      {% endfor %}
+    </div>
+    {% if album.photos.size > 1 %}
+    <button type="button" class="gallery-arrow gallery-prev" aria-label="Previous photo in {{ album.title | escape }}" aria-controls="photos-{{ album.id }}"></button>
+    <button type="button" class="gallery-arrow gallery-next" aria-label="Next photo in {{ album.title | escape }}" aria-controls="photos-{{ album.id }}"></button>
+    {% endif %}
   </div>
   <figcaption>
     <h3>{{ album.title | escape }}</h3>

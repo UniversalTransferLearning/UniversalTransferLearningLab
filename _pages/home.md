@@ -90,9 +90,3 @@ permalink: /
 <a id="research-poster" class="research-poster" href="{{ research_poster }}" aria-label="View the full-size Transferable Intelligence research poster">
   <img {% include display_src.html photo='/images/picpic/UTL-Research-Poster-Square.png' %} width="1440" height="1440" loading="lazy" decoding="async" alt="Transferable Intelligence: Embodied AI &amp; Robotics, Multimodal &amp; Vision-Language Learning, Foundation Model Learning &amp; Adaptation, and Transfer &amp; Generalizable AI.">
 </a>
-
-<div class="cta-box">
-
-**We are  looking for passionate new MS, MS/PhD, PhD students or Postdocs to join the team** [(more info)]({{ site.url }}{{ site.baseurl }}/openings) **!**
-
-</div>
