@@ -1,15 +1,17 @@
+{% assign news_count = include.limit | default: 9 %}
 <aside class="news-panel">
+<div class="home-section-head">
 <h4 class="section-label">News</h4>
+<a class="home-more" href="{{ '/utlnews/' | relative_url }}">All news</a>
+</div>
 
 <ul class="news-feed">
-{% for article in site.data.news limit:9 %}
+{% for article in site.data.news limit: news_count %}
 <li>
   <span class="news-date">{{ article.date }}</span>
   <span class="news-text">{{ article.headline | markdownify | remove: '<p>' | remove: '</p>' }}</span>
 </li>
 {% endfor %}
 </ul>
-
-<h4 class="news-more"><a href="{{ site.url }}{{ site.baseurl }}/utlnews/">... see all News</a></h4>
 
 </aside>

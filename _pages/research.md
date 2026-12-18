@@ -1,46 +1,94 @@
 ---
-title: "Allan Lab - Research"
-layout: textlay
-excerpt: "Allan Lab -- Research"
+title: "UTL Lab - Research"
+layout: research
+excerpt: "Research at the Universal Transfer Learning Lab, Korea University."
 sitemap: false
 permalink: /research/
 ---
+<div class="research-page" markdown="0">
+<div class="research-body">
+<div class="research-text">
+<h1>Research Area</h1>
+<p class="research-summary">Our overarching objective is to pioneer the creation of highly effective transfer learning algorithms that can seamlessly transcend the boundaries of disparate domains and modalities found within a multitude of fields. These algorithms will be specifically tailored to cater to a wide spectrum of real-world applications, thus driving innovation and advancements in various industries and sectors. </p>
 
-# Research
+{% comment %}
+<h3 class="research-poster-title" id="transferable-intelligence">Transferable Intelligence</h3>
+<p>Across domains, modalities, and tasks</p>
+<div class="research-fields" markdown="0">
+  <section>
+    <h4>Embodied AI &amp; Robotics</h4>
+    <figure>
+      {% include research/robotics.html %}
+      <figcaption>Grounding “Make a cup of coffee” in a sequence of physical actions.</figcaption>
+    </figure>
+    <details>
+      <summary>Planning and grasping</summary>
+      <p>We study how robots connect instructions to the objects they see and the actions they can take.</p>
+      <p>In the kitchen, the robot must grasp the mug, place it under the spout, and press the brew button. We study how vision-language-action models grasp objects from different viewpoints and how these skills transfer between kitchens, living rooms, and workshops.</p>
+    </details>
+  </section>
+  <section>
+    <h4>Multimodal &amp; Vision-Language Learning</h4>
+    <figure>
+      {% include research/vision-language.html %}
+      <figcaption>“Find the small red mug left of the machine.”</figcaption>
+    </figure>
+    <details>
+      <summary>Retrieval and scene understanding</summary>
+      <p>We study how models connect words to objects and relationships in images, and how they follow events in video.</p>
+      <p>In composed image retrieval, a reference photo of a dog and the instruction “Add a red hat” together specify the image to find. In scene graph generation, the model describes relationships: the mug is left of the machine, and both are on the table.</p>
+      <p>For video understanding and movie retrieval-augmented generation (Movie RAG), the evidence unfolds over time. To answer “What did she take from the fridge?”, a model must find the moment she takes out a bottle.</p>
+    </details>
+  </section>
+  <section>
+    <h4>Foundation Model Learning &amp; Adaptation</h4>
+    <figure>
+      {% include research/adaptation.html %}
+      <figcaption>Two small trainable matrices adapt a model while its pretrained weights stay frozen.</figcaption>
+    </figure>
+    <details>
+      <summary>Adaptation methods and examples</summary>
+      <p>We study how to adapt large language models, vision-language models, and diffusion models for vision, language, reasoning, and generation while retaining existing skills.</p>
+      <p>For efficient adaptation, we keep the original weights frozen and learn a low-rank update (W = W₀ + BA). For continual learning, we adapt a generator, select examples to replay, and distill that knowledge into a vision-language model.</p>
+      <p>We study how to erase a selected visual style using paired images, and how to assess multimodal safety in Korean cultural contexts. We also examine whether a model can generate exactly “three guitars and two pillows,” or use diffusion to recognize three differently shaped objects as soap dispensers.</p>
+    </details>
+  </section>
+  <section>
+    <h4>Transfer &amp; Generalizable AI</h4>
+    <figure>
+      {% include research/transfer.html %}
+      <figcaption>Can a model trained on simulated streets recognize what it sees on a real road?</figcaption>
+    </figure>
+    <details>
+      <summary>Adaptation and generalization</summary>
+      <p>We study how to pretrain representations that preserve class identity when the data source or viewing conditions change.</p>
+      <p>In domain adaptation, the model has access to data from the target domain during training. In domain generalization, it first encounters that domain at test time. In both cases, we want examples of the same class to remain recognizable across domains.</p>
+      <p>We explore transfer across synthetic data, adverse weather, microscopy images, diverse objects, and event-camera data. Cross-domain retrieval poses a related question: can a drawing of a bird retrieve a photograph of its counterpart?</p>
+    </details>
+  </section>
+</div>
+{% endcomment %}
 
-Our overarching goal is to explore and understand new quantum states of electronic matter on the atomic scale. To do so, we use and develop novel spectroscopic-imaging scanning tunneling microscopy (SI-STM) tools to visualize the relevant quantum mechanical degrees of freedom.
+<p class="interest-intro">Our main research interests include but not limited to the following: </p>
+<ul class="interest-chips">
+  <li>Domain Transfer (Domain Adaptation/Generalization) </li>
+  <li>Task Transfer</li>
+  <li>Pre-training for Transfer Learning</li>
+  <li>Foundation Model Adaptation</li>
+  <li>Efficient Adaptation</li>
+  <li>Multimodal Representation Learning</li>
+  <li>Transferable Representation Learning</li>
+  <li>Un/self-supervised Learning</li>
+  <li>Learning From Synthetic Data</li>
+  <li>Learning Compositionality</li>
+  <li>Embodied AI</li>
+  <li class="interest-more">Etc…</li>
+</ul>
+</div>
 
-Our goal is to build instruments and develop techniques that enable us to address the questions we find most interesting. This is possible thanks also to Milan's broad background with different research themes and technologies: he learned his trade in [Seamus Davis’ SI-STM lab](http://davisgroup.lassp.cornell.edu/) and with [Felix Baumberger](http://dpmc.unige.ch/gr_baumberger/index.html), and later moved as an [ETH fellow](http://www.ethfellows.ethz.ch/) to [Andreas Wallraff’s qudev lab](http://www.qudev.ethz.ch/) where he investigated coupled cavity arrays in circuit QED. We further have group members with different background and interests, working together on physics and instrumentation.
-
-Here are some themes and techniques that we currently work on:
-
-**Scanning tunneling noise spectroscopy (STNS).** We have developed a novel cryogenic MHz amplifier that allows us to measure not only the average tunneling current, but also its fluctuation! This has many applications: one can detect the fluctuations of the electronic states, peculiar tunneling processes, and shot noise. We have used this instrument to discover charge trapping in the insulating layer of the cuprates, connected to the c-axis mystery, and to measure the doubling of the charge due to Andreev processes to the superfluid in a lead sample.
-
-
-**Mott physics and high-temperature superconductivity.** Questions of interest include: (i), How does the Mott state collapse upon doping and how is this related to the complex phase diagram of high-temperature superconductors? (ii), What is the strange metal phase seen in correlated electron systems? Is this an exotic long-range entangled state? What is the mechanism of dissipation in that state? (iii), Why is the transition temperature in high-temperature superconductors so high? We have worked on iridates, rhodates, and cuprates.
-
-**Nanofabricated "Smart Tips"**.
-![]({{ site.url }}{{ site.baseurl }}/images/respic/SmartTip.png){: style="width: 250px; float: left; margin: 0px  10px"}
-One of the  projects back from my job-proposal is to develop nanofabricated STM tips. The idea behind these “smart tips” is to use the technologies that were developed over decades in nanofabrication and make them available for scanning probe by using a nano-device instead of the traditional STM tungsten tip. One gains the flexibility of using different functionalities that are known from the fields of nanofabrication and mesoscopic physics. We are collaborating with the group Simon Groeblacher at TU Delft to realize this concept, benefitting from their unparalleled micro/nano fabrication know how.  A prototype of a smart tip is shown to the left. See publications in Microsyst Nanoeng, Nanotechnology, and PRB.
-
-**Josephson STM.** Josephson STM has the ability to gain insight into spatial variations of the order parameter, or superfluid density. We have managed to, for the first time, use JSTM with atomic resolution on a quantum material.
-We have used atomic-resolution Josephson scanning tunneling microscopy to reveal a strongly inhomogeneous superfluid in the iron-based superconductor FeTe0.55Se0.45. The results and their implications are published in Nature.
-
-We also detected and investigated a quite particular YSR state in the same material.
-
-**Ultra-stable SI-STM instrument.**  ![]({{ site.url }}{{ site.baseurl }}/images/respic/STMHead.png){: style="width: 250px; float: right; margin: 0px 10px"}
-For SI-STM, having the most stable STM head is key. We have used finite element simulations, good choices in material science, and craftsmanship to build the most stable STM head in the world, to our knowledge. See publication in RSI.
-
-
-**Strange Metals.** The strange metal phase might be the most mysterious phase of high-temperature superconductors. Here, the electrical resistivity grows linearly with temperature T in large areas of the phase diagram, with a mean free path that diminishes to a fraction of the interatomic distance. T-linear resistivity is often associated with quantum critical points and marginal-Fermi-liquid physics. In strange metals, the mystery seems to go even further: we deal with something that looks like a quantum critical phase over an extended range of the phase diagram instead of cumulating in a point. There exists no consistent theory for strange metals, leading to more adventurous new approaches including the holographic theories that use insights from gravity to explain strange metals (a recent textbook on this was written by our colleagues at Leiden University, Schalm and Zaanen).
-We are part of the 'Strange Metal consortium NL' that includes the groups of Hussey, Golden, van Heumen, Zaanen, Schalm, Stoof and Vandoren. 
-
-**Magnetic fluctuations and electron spin resonance.**
-![]({{ site.url }}{{ site.baseurl }}/images/respic/SpinFluc.png){: style="width: 70%; float: center; margin: 10px"}
-
-**Twisted bilayer graphene and other material with super-periodicities.**
-We have proposed that artificial super-periodicities can lead to improved superconductivity, both because of increased density of states and because of phase space arguments (see image from our SciPost publication below). Perhaps for different reasons, twisted bilayer graphene has been shown to superconduct! We are investigate this material with the groups of Efetov, Baumberger, and van der Molen.
-
-![]({{ site.url }}{{ site.baseurl }}/images/respic/SciPost.png){: style="width: 70%; float: center; margin: 0px"}
-
-### ... and more.
+{% assign research_poster = '/images/picpic/UTL-Research-Poster-Square.png' | relative_url %}
+<a id="research-poster" class="research-poster" href="{{ research_poster }}" aria-label="View the full-size Transferable Intelligence research poster">
+  <img {% include display_src.html photo='/images/picpic/UTL-Research-Poster-Square.png' %} width="1440" height="1440" loading="lazy" decoding="async" alt="Transferable Intelligence: Embodied AI &amp; Robotics, Multimodal &amp; Vision-Language Learning, Foundation Model Learning &amp; Adaptation, and Transfer &amp; Generalizable AI.">
+</a>
+</div>
+</div>

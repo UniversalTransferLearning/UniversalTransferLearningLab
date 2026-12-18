@@ -4,7 +4,7 @@
 // ---------------------------------------------------------------------------
 // Bootstrap variable overrides (must come before the import)
 // ---------------------------------------------------------------------------
-$font-family-sans-serif: "Inter", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-sans-serif: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $font-size-base: 16px;
 $line-height-base: 1.65;
 $text-color: #2b2b2b;
@@ -15,26 +15,12 @@ $headings-color: #111111;
 $headings-font-weight: 600;
 $navbar-default-bg: rgba(255, 255, 255, 0.86);
 $navbar-default-border: transparent;
-$navbar-height: 80px;
+$navbar-height: 92px;
 
 @import "bootstrap";
 
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("../fonts/inter-latin.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Pretendard";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: local("Pretendard Variable"), url("../fonts/PretendardVariable.woff2") format("woff2");
-  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF;
-}
+// Pretendard Variable is loaded in _includes/head.html (official dynamic subset:
+// the browser fetches only the pieces for the characters a page uses).
 
 // ---------------------------------------------------------------------------
 // Design tokens
@@ -55,7 +41,7 @@ $navbar-height: 80px;
 }
 
 @media (max-width: 767px) {
-  :root { --nav-height: 64px; }
+  :root { --nav-height: 72px; }
 }
 
 html {
@@ -67,11 +53,16 @@ body {
   padding-top: var(--nav-height);
   background: var(--bg);
   color: var(--text);
-  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   letter-spacing: -0.005em;
+  // Pretendard draws its Latin letters about 3% smaller than Inter at the same size:
+  // match Inter's x-height (0.546) so every px size keeps its earlier look.
+  font-size-adjust: 0.546;
 }
+
+// Icon fonts keep their own size.
+.glyphicon { font-size-adjust: none; }
 
 ::selection { background: #ececec; }
 
@@ -341,6 +332,7 @@ pubtit { font-weight: 600; }
 
 .news-panel .section-label,
 #research-area,
+#home-life,
 h2#professor,
 h2#students,
 h2#visitors,
@@ -362,8 +354,6 @@ h2#alumni,
 // Home
 // ---------------------------------------------------------------------------
 #homeid {
-  padding-right: 48px;
-
   .home-title {
     font-size: clamp(34px, 4vw, 44px);
     max-width: 640px;
@@ -375,17 +365,27 @@ h2#alumni,
   p { color: var(--text); }
 }
 
+// First row: the welcome text beside a short list of the latest news.
+.home-top {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: clamp(48px, 6vw, 80px);
+  align-items: start;
+}
+
 .home-logo {
   margin: 0 0 16px;
   padding: 8px 0 40px;
   background: #fff;
   text-align: center;
 
+  // The file has blank space beside the letters; scale and shift it so the
+  // letters span the full width of the column.
   img {
-    width: 100%;
-    max-width: 620px;
+    width: 105.64%;
+    max-width: none;
     height: auto;
-    margin: 0;
+    margin: 0 0 0 -2.74%;
   }
 }
 
@@ -395,39 +395,42 @@ h2#alumni,
   color: var(--text);
 }
 
-ul.interest-grid {
-  list-style: none;
-  padding: 0;
-  margin: 16px 0 8px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 32px;
-
-  li {
-    position: relative;
-    padding: 6px 0 6px 18px;
-    font-size: 15px;
-    color: var(--ink);
-  }
-  li::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 17px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--subtle);
-  }
-}
-
 #research-area, .research-poster, .research-poster-title { scroll-margin-top: calc(var(--nav-height) + 16px); }
 
-.research-poster {
-  display: block;
-  margin: 24px 0;
+// Lab Life: the four latest gallery albums.
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
 
-  img { display: block; width: 100%; height: auto; }
+.life-card {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: filter .3s ease;
+  }
+  span {
+    display: block;
+    margin-top: 10px;
+    font-size: 14.5px;
+    font-weight: 500;
+  }
+  &:hover, &:focus-visible {
+    color: var(--ink);
+    img { filter: brightness(.92); }
+    span { text-decoration: underline; }
+  }
 }
 
 .research-poster-title {
@@ -486,15 +489,11 @@ ul.interest-grid {
   }
 }
 
-// News sidebar
-#newsid { padding-left: 32px; }
-
+// News beside the welcome text
 .news-panel {
   font-size: 14.5px;
   line-height: 1.55;
-  position: sticky;
-  top: 96px;
-  padding-left: 32px;
+  padding-top: 8px;
 }
 
 .news-feed {
@@ -507,6 +506,7 @@ ul.interest-grid {
     border-bottom: 1px solid var(--line-soft);
   }
   li:first-child { padding-top: 0; }
+  li:last-child { border-bottom: 0; }
   img { margin: 6px 0; }
 }
 
@@ -519,28 +519,51 @@ ul.interest-grid {
 
 .news-text { color: var(--text); }
 
-h4.news-more {
-  margin: 20px 0 0;
+// Section headings with a "see all" link on the right.
+.home-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 18px;
+
+  .section-label { margin: 0; }
+}
+
+// Lab Life's heading row carries the rule that h2 headings normally draw.
+.life-head {
+  margin: 56px 0 24px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+
+  #homeid & h2 { margin: 0; padding: 0; border: 0; }
+}
+
+.home-more {
+  flex: none;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 500;
+  text-decoration: none;
 
-  a { text-decoration: none; color: var(--muted); }
-  a:hover { color: var(--ink); }
+  &::after { content: " →"; }
+  &:hover, &:focus-visible { color: var(--ink); }
 }
 
 @media (max-width: 991px) {
-  #homeid { padding-right: 16px; }
+  .home-top { grid-template-columns: 1fr; }
   #homeid .home-title { font-size: clamp(30px, 9.5vw, 34px); }
-  #newsid { padding-left: 16px; margin-top: 64px; }
   .news-panel {
-    position: static;
+    margin-top: 56px;
     padding: 24px 0 0;
     border-top: 1px solid var(--line);
   }
+  .home-logo { max-width: 600px; }
+  .life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
-  ul.interest-grid { grid-template-columns: 1fr; }
+  .life-grid { gap: 14px; }
   .home-logo { padding: 0 0 28px; }
   .lead-text { font-size: 17px; }
 }
@@ -944,6 +967,67 @@ h2#students, h2#alumni { scroll-margin-top: calc(var(--nav-height) + 18px); }
 }
 
 // ---------------------------------------------------------------------------
+// Research page
+// ---------------------------------------------------------------------------
+#research { max-width: 100%; }
+
+// The summary and interests on the left; the poster, in the wider column, on the right.
+.research-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  column-gap: clamp(48px, 6vw, 80px);
+  align-items: start;
+}
+
+.research-page .research-summary {
+  max-width: 600px;
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.research-page .interest-intro { margin: 28px 0 14px; color: var(--muted); font-size: 14.5px; }
+
+.interest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .interest-more { border-color: transparent; padding-inline: 4px; color: var(--muted); }
+}
+
+.research-poster {
+  display: block;
+  cursor: zoom-in;
+
+  // The poster has a white margin. Scale and shift it so the artwork spans the
+  // column, with its top level with the page title's lettering.
+  img {
+    display: block;
+    width: 107.87%;
+    max-width: none;
+    height: auto;
+    margin: calc(16.5px - 2.4%) 0 -2% -3.9%;
+  }
+}
+
+@media (max-width: 991px) {
+  .research-body { grid-template-columns: 1fr; }
+  .research-poster { max-width: 560px; margin-top: 32px; }
+}
+
+// ---------------------------------------------------------------------------
 // Text pages (Openings etc.)
 // ---------------------------------------------------------------------------
 #textid {
@@ -1014,8 +1098,6 @@ h2#students, h2#alumni { scroll-margin-top: calc(var(--nav-height) + 18px); }
   }
   .winter-internship {
     margin: 28px 0;
-    border-inline-start: 2px solid var(--ink);
-    padding-inline-start: clamp(14px, 2vw, 22px);
 
     p { margin: 0 0 10px; }
     p strong {
@@ -1047,26 +1129,26 @@ h2#students, h2#alumni { scroll-margin-top: calc(var(--nav-height) + 18px); }
 .site-footer {
   border-top: 1px solid var(--line);
   background: var(--surface);
-  padding: 48px 0 56px;
+  padding: 28px 0;
   font-size: 14px;
-  line-height: 1.75;
+  line-height: 1.65;
   color: var(--muted);
 
   .footer-label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     color: var(--ink);
   }
 
-  .footer-col { margin-bottom: 24px; }
+  .footer-col { margin-bottom: 0; }
 
   .footer-logo {
     text-align: right;
     img {
-      width: 46px;
+      width: 40px;
       height: auto;
       max-width: 70%;
-      margin: 4px 0 0;
+      margin: 2px 0 0;
       opacity: .9;
       transition: opacity .15s ease;
     }
@@ -1074,8 +1156,16 @@ h2#students, h2#alumni { scroll-margin-top: calc(var(--nav-height) + 18px); }
   }
 }
 
+// On phones, contact and address stack on the left with the emblem beside them.
 @media (max-width: 767px) {
-  .site-footer .footer-logo { text-align: left; }
+  .site-footer .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+
+    &::before, &::after { display: none; }
+  }
+  .site-footer .footer-logo { grid-column: 2; grid-row: 1 / span 2; }
 }
 
 // ---------------------------------------------------------------------------
