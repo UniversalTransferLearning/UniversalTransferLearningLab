@@ -25,6 +25,8 @@
         - /images/gallery/2026/emnlp2026/emnlp_8.png
         - /images/gallery/2026/emnlp2026/emnlp_9.png
         - /images/gallery/2026/emnlp2026/emnlp_10.png
+        - /images/gallery/2026/emnlp2026/emnlp_11.jpg
+        - /images/gallery/2026/emnlp2026/emnlp_12.jpg
 
     - id: prof-birthday-2026
       title: "🎉Birthday🎉"
@@ -40,6 +42,7 @@
       description: "UTL Lab at IROS 2026."
       photos:
         - /images/gallery/2026/iros2026/iros_1.png
+        - /images/gallery/2026/iros2026/iros_2.jpg
 
     - id: eccv-2026
       title: "ECCV 2026"
