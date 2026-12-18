@@ -7,6 +7,15 @@
   highlight: 0
   year: 2027
 
+- title: "Personal AI Agent for Camera Roll VQA"
+  authors: "Thao Nguyen<sup>1</sup>, Krishna Kumar Singh<sup>2</sup>, Donghyun Kim<sup>3</sup>, Yuheng Li<sup>2</sup>, Yong Jae Lee<sup>1</sup>"
+  affiliations: "<sup>1</sup>University of Wisconsin-Madison &nbsp; <sup>2</sup>Adobe Research &nbsp; <sup>3</sup>Korea University"
+  link:
+    url: https://arxiv.org/pdf/2606.05275
+    display: International Conference on Learning Representations (ICLR)
+  highlight: 0
+  year: 2027
+
 - title: "Personalized Visual Representation Alignment for Generative Multimodal Recommendation"
   authors: "Seonwoo Choi<sup>1</sup>, Kibum Kim<sup>2</sup>, Chanyoung Park<sup>2</sup>, Donghyun Kim<sup>1</sup>"
   affiliations: "<sup>1</sup>Korea University &nbsp; <sup>2</sup>KAIST"
