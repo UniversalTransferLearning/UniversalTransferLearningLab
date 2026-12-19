@@ -66,6 +66,30 @@ body {
 
 ::selection { background: #ececec; }
 
+// Moving between tabs: the page content cross-fades while the header and the
+// hiring notice stay put. Browsers without cross-document view transitions
+// switch pages as before.
+@view-transition { navigation: auto; }
+
+.navbar.site-nav { view-transition-name: site-nav; }
+.hire-popup-stack { view-transition-name: hire-notice; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .15s;
+  animation-timing-function: ease;
+}
+
+// The notice is the same on every page, so it shows the new page's copy at once
+// instead of fading or moving.
+::view-transition-group(hire-notice) { animation: none; }
+::view-transition-old(hire-notice) { display: none; }
+::view-transition-new(hire-notice) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 a {
   color: var(--ink);
   text-decoration: underline;
@@ -401,7 +425,7 @@ h2#alumni,
 .life-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 16px;
 }
 
 .life-card {
@@ -413,7 +437,7 @@ h2#alumni,
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 6 / 5;
     margin: 0;
     object-fit: cover;
     border-radius: var(--radius);
@@ -1129,7 +1153,7 @@ h2#students, h2#alumni { scroll-margin-top: calc(var(--nav-height) + 18px); }
 .site-footer {
   border-top: 1px solid var(--line);
   background: var(--surface);
-  padding: 28px 0;
+  padding: 28px 0 60px;
   font-size: 14px;
   line-height: 1.65;
   color: var(--muted);
@@ -1145,7 +1169,7 @@ h2#students, h2#alumni { scroll-margin-top: calc(var(--nav-height) + 18px); }
   .footer-logo {
     text-align: right;
     img {
-      width: 40px;
+      width: 56px;
       height: auto;
       max-width: 70%;
       margin: 2px 0 0;
@@ -1165,7 +1189,7 @@ h2#students, h2#alumni { scroll-margin-top: calc(var(--nav-height) + 18px); }
 
     &::before, &::after { display: none; }
   }
-  .site-footer .footer-logo { grid-column: 2; grid-row: 1 / span 2; }
+  .site-footer .footer-logo { grid-column: 2; grid-row: 1 / span 2; padding-left: 0; }
 }
 
 // ---------------------------------------------------------------------------
@@ -1241,7 +1265,6 @@ $notice-column: 272px;
 .hire-popup {
   position: relative;
   min-width: 0;
-  animation: popup-in .35s ease both;
 
   &::before, &::after {
     content: "";
@@ -1267,11 +1290,6 @@ $notice-column: 272px;
     background: radial-gradient(circle at 32% 26%, #da9aa3, var(--accent) 60%, #601a25);
     box-shadow: 1px 2px 3px rgba(0, 0, 0, .22);
   }
-}
-
-@keyframes popup-in {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: none; }
 }
 
 .hire-popup-card {
